@@ -1,0 +1,10 @@
+apiVersion: postgresql.cnpg.io/v1
+kind: Database
+metadata:
+  name: pa-expunger
+  namespace: cloudnative-pg
+spec:
+  cluster:
+    name: shared-cluster
+  name: pa-expunger
+  owner: pa-expunger
