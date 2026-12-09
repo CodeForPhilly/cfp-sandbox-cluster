@@ -1,0 +1,4 @@
+publicHostname: pa-expunger.sandbox.k8s.phl.io
+
+externalDatabase:
+  host: shared-cluster-rw.cloudnative-pg.svc.cluster.local

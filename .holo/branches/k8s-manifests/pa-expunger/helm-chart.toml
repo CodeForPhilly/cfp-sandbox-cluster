@@ -1,0 +1,4 @@
+[holomapping]
+holosource = "pa-expunger"
+root = "helm-chart"
+files = "**"
