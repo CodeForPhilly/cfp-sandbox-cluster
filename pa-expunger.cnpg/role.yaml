@@ -1,0 +1,14 @@
+apiVersion: postgresql.cnpg.io/v1
+kind: DatabaseRole
+metadata:
+  name: pa-expunger
+  namespace: cloudnative-pg
+spec:
+  cluster:
+    name: shared-cluster
+  name: pa-expunger
+  login: true
+  connectionLimit: 20
+  passwordSecret:
+    name: pa-expunger-db-credentials
+  databaseRoleReclaimPolicy: retain
