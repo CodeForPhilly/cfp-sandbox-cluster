@@ -1,0 +1,92 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app.kubernetes.io/instance: pa-expunger
+    app.kubernetes.io/name: pa-expunger
+  name: pa-expunger-backend
+  namespace: pa-expunger
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/instance: pa-expunger
+      app.kubernetes.io/name: pa-expunger
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/instance: pa-expunger
+        app.kubernetes.io/name: pa-expunger
+    spec:
+      containers:
+        - env:
+            - name: DB_HOST
+              value: shared-cluster-rw.cloudnative-pg.svc.cluster.local
+            - name: DJANGO_LOG_LEVEL
+              value: INFO
+            - name: DJANGO_ALLOWED_HOSTS
+              value: >-
+                localhost,pa-expunger-backend-svc,pa-expunger-backend-svc.pa-expunger.svc.cluster.local,pa-expunger.sandbox.k8s.phl.io
+            - name: BACKEND_API_URL
+              value: https://pa-expunger.sandbox.k8s.phl.io
+            - name: HELM_APP_VERSION
+              value: 0.3.0
+            - name: HELM_CHART_VERSION
+              value: 0.1.2
+            - name: DB_USER
+              valueFrom:
+                secretKeyRef:
+                  key: POSTGRES_USER
+                  name: pa-expunger-postgres-secret
+            - name: DB_NAME
+              valueFrom:
+                secretKeyRef:
+                  key: POSTGRES_DB
+                  name: pa-expunger-postgres-secret
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  key: POSTGRES_PASSWORD
+                  name: pa-expunger-postgres-secret
+            - name: POD_IP
+              valueFrom:
+                fieldRef:
+                  fieldPath: status.podIP
+            - name: DJANGO_SECRET_KEY
+              valueFrom:
+                secretKeyRef:
+                  key: DJANGO_SECRET_KEY
+                  name: pa-expunger-backend-secret
+          image: >-
+            ghcr.io/philadelphia-lawyers-for-social-equity/pa-expunger-backend:0.3.0
+          imagePullPolicy: IfNotPresent
+          livenessProbe:
+            httpGet:
+              path: /health/liveness/
+              port: http
+            initialDelaySeconds: 25
+            periodSeconds: 10
+          name: pa-expunger
+          ports:
+            - containerPort: 8000
+              name: http
+              protocol: TCP
+          readinessProbe:
+            httpGet:
+              path: /health/readiness/
+              port: http
+            initialDelaySeconds: 15
+            periodSeconds: 30
+          resources:
+            limits:
+              cpu: 500m
+              memory: 512Mi
+            requests:
+              cpu: 100m
+              memory: 256Mi
+          startupProbe:
+            failureThreshold: 15
+            httpGet:
+              path: /health/readiness/
+              port: http
+            periodSeconds: 5

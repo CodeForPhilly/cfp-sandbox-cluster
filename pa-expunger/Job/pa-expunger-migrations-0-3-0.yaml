@@ -1,0 +1,48 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  labels:
+    app.kubernetes.io/instance: pa-expunger
+    app.kubernetes.io/name: pa-expunger
+  name: pa-expunger-migrations-0-3-0
+  namespace: pa-expunger
+spec:
+  backoffLimit: 10
+  template:
+    spec:
+      containers:
+        - command:
+            - /bin/sh
+            - '-c'
+            - >-
+              python manage.py migrate --noinput && python manage.py
+              ensure_superuser
+          env:
+            - name: DB_HOST
+              value: shared-cluster-rw.cloudnative-pg.svc.cluster.local
+            - name: DJANGO_ALLOWED_HOSTS
+              value: >-
+                localhost,pa-expunger-backend-svc,pa-expunger-backend-svc.pa-expunger.svc.cluster.local,pa-expunger.sandbox.k8s.phl.io
+            - name: DB_USER
+              valueFrom:
+                secretKeyRef:
+                  key: POSTGRES_USER
+                  name: pa-expunger-postgres-secret
+            - name: DB_NAME
+              valueFrom:
+                secretKeyRef:
+                  key: POSTGRES_DB
+                  name: pa-expunger-postgres-secret
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  key: POSTGRES_PASSWORD
+                  name: pa-expunger-postgres-secret
+          envFrom:
+            - secretRef:
+                name: pa-expunger-backend-secret
+          image: >-
+            ghcr.io/philadelphia-lawyers-for-social-equity/pa-expunger-backend:0.3.0
+          imagePullPolicy: IfNotPresent
+          name: migrations
+      restartPolicy: OnFailure
