@@ -1,0 +1,11 @@
+[holomapping]
+holosource = "phlask-ng"
+root = "deploy/kustomize/base"
+files = [
+    "configmap.yaml",
+    "deployment.yaml",
+    "service.yaml",
+    "pvc.yaml",
+]
+# Leaves out the upstream `kustomization.yaml`: we compose our own at
+# phlask-ng/app/kustomization.yaml. Routing is _gateways/phlask-ng.yaml.

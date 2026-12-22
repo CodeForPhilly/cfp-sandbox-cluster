@@ -1,0 +1,35 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: phlask-ng
+
+resources:
+  - namespace.yaml
+  - manifests/configmap.yaml
+  - manifests/deployment.yaml
+  - manifests/service.yaml
+  - manifests/pvc.yaml
+
+# Pin the released image. Bump with the source ref in .holo/sources/phlask-ng.toml.
+images:
+  - name: ghcr.io/codeforphilly/phlask-ng
+    newTag: v0.1.0
+
+# The server refuses any Host it is not told about, and reads the invented
+# sample data unless it is pointed at a data repository. Here it serves the
+# sandbox host name and reads CodeForPhilly/phlask-data, a private repository,
+# with the read-only deploy key in phlask-ng.secrets/phlask-data-deploy-key.yaml.
+patches:
+  - target:
+      kind: ConfigMap
+      name: phlask-ng-env
+    patch: |-
+      - op: replace
+        path: /data/PHLASK_ALLOWED_HOSTS
+        value: "phlask-ng.sandbox.k8s.phl.io"
+      - op: add
+        path: /data/PHLASK_DATA_UPSTREAM
+        value: "git@github.com:CodeForPhilly/phlask-data.git"
+      - op: add
+        path: /data/PHLASK_DATA_SSH_KEY
+        value: "/etc/phlask-data-deploy-key/id_ed25519"
