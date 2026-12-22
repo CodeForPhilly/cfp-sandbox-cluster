@@ -5,6 +5,7 @@ data:
   PHLASK_DATA_DIR: /data
   PHLASK_DATA_REF: main
   PHLASK_DATA_SSH_KEY: /etc/phlask-data-deploy-key/id_ed25519
+  PHLASK_DATA_SYNC: 'on'
   PHLASK_DATA_UPSTREAM: git@github.com:CodeForPhilly/phlask-data.git
   PORT: '4174'
 kind: ConfigMap
