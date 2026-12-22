@@ -13,12 +13,13 @@ resources:
 # Pin the released image. Bump with the source ref in .holo/sources/phlask-ng.toml.
 images:
   - name: ghcr.io/codeforphilly/phlask-ng
-    newTag: v0.1.0
+    newTag: v0.2.0
 
 # The server refuses any Host it is not told about, and reads the invented
 # sample data unless it is pointed at a data repository. Here it serves the
 # sandbox host name and reads CodeForPhilly/phlask-data, a private repository,
-# with the read-only deploy key in phlask-ng.secrets/phlask-data-deploy-key.yaml.
+# with the deploy key in phlask-ng.secrets/phlask-data-deploy-key.yaml. Since v0.2.0
+# that key can also write, because sync is on.
 patches:
   - target:
       kind: ConfigMap
@@ -33,3 +34,8 @@ patches:
       - op: add
         path: /data/PHLASK_DATA_SSH_KEY
         value: "/etc/phlask-data-deploy-key/id_ed25519"
+      # Sync on: the server pushes each suggestion's branch, each accept and each
+      # reject to phlask-data, and follows it. The sealed key has write access.
+      - op: add
+        path: /data/PHLASK_DATA_SYNC
+        value: "on"
