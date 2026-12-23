@@ -1,0 +1,13 @@
+apiVersion: bitnami.com/v1alpha1
+kind: SealedSecret
+metadata:
+  name: phlask-auth-session
+  namespace: phlask-ng
+spec:
+  encryptedData:
+    session-secret: >-
+      AgBM12uRUJe3Wa9NsvM2/5xWJnWVcO+wfWvYHspTXGUvcOY92iBlPlG32otUQl5fcxLBJKv7Fgtlbsr/0/HeG9TLn8u9+bK9AaC/zGZCetZoUD4Eu1n5p0RmLxbGFi52JaGsiQpO7ROCSAp4iX1Ra5RTB8odAPTTfQLW67pY/YrrndI6MNSDpQDBQR8iQh03PVynz+tGAzzK1agfAkuUMg63A1Qb4mXp+ufjyz0Aw4bupRTG/GRQz+cU8+OIgE6pLIP7GyjzTDFac8MWuhmbx6GANLQLaxBei2UAUaeEdLZ9aS9z8FEbsxeevoi1F89Z7mmlmvtDDKPrzZK7WVqv3EQGb8yQZZqnzOaO6BzRQtE9OJJs2f+IzHY8DUlcToYUOnIg+eVvffVlWYW4mgWMehzHuR73Eqn3SP+Qu1VBRJ3hzfxSciPUz1ZEKADOVL9tj0e2Wgn3mpeOYWGvUYOCXOZ2yZ8plkbkUI6qErdEmoHxaZysCcsRjDRreIKezMaqUwwKGojoyxKaCyYvGnNWaivTCP6EB2CFAFjMRmi29W1qc4Z8Ootp+16qrqWMrdx0iZ3t+K+Icb69fZQKJ3OKqycVsRrm6cVy8DeERt+4CEtXuA2MUrtYe7aAZiAch4qJz9OTY0DrELSWcO07HliRv8LIY2AY0yZaltq3fJIDUA+tQGCutha2p60wtc92MoS55mcwCIgcYujqkJIb2v5bMxat/l0Ch4sB41uJ5Bu/pl0B1RaHTVZNCmUhsLdJx1cwDHw=
+  template:
+    metadata:
+      name: phlask-auth-session
+      namespace: phlask-ng

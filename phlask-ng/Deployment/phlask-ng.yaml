@@ -22,7 +22,7 @@ spec:
         - envFrom:
             - configMapRef:
                 name: phlask-ng-env
-          image: ghcr.io/codeforphilly/phlask-ng:v0.3.0
+          image: ghcr.io/codeforphilly/phlask-ng:v0.4.0
           imagePullPolicy: IfNotPresent
           livenessProbe:
             failureThreshold: 3
@@ -71,6 +71,12 @@ spec:
             - mountPath: /etc/phlask-data-github-token
               name: github-token
               readOnly: true
+            - mountPath: /etc/phlask-github-app
+              name: github-app
+              readOnly: true
+            - mountPath: /etc/phlask-auth-session
+              name: auth-session
+              readOnly: true
       securityContext:
         fsGroup: 1000
         fsGroupChangePolicy: OnRootMismatch
@@ -102,3 +108,16 @@ spec:
                 path: token
             optional: true
             secretName: phlask-data-github-token
+        - name: github-app
+          secret:
+            defaultMode: 288
+            optional: true
+            secretName: phlask-github-app
+        - name: auth-session
+          secret:
+            defaultMode: 288
+            items:
+              - key: session-secret
+                path: session-secret
+            optional: true
+            secretName: phlask-auth-session
