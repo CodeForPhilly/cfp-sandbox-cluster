@@ -2,13 +2,19 @@ apiVersion: v1
 data:
   HOST: 0.0.0.0
   PHLASK_ALLOWED_HOSTS: phlask-ng.sandbox.k8s.phl.io
+  PHLASK_AUTH_GITHUB_CLIENT_ID: Iv23liFxoJ8fnfAXTI4K
+  PHLASK_AUTH_GITHUB_CLIENT_SECRET_FILE: /etc/phlask-github-app/client-secret
+  PHLASK_AUTH_PROVIDERS: github
+  PHLASK_AUTH_SESSION_SECRET_FILE: /etc/phlask-auth-session/session-secret
   PHLASK_DATA_DIR: /data
-  PHLASK_DATA_GITHUB_TOKEN_FILE: /etc/phlask-data-github-token/token
   PHLASK_DATA_PULL_REQUESTS: 'on'
   PHLASK_DATA_REF: main
   PHLASK_DATA_SSH_KEY: /etc/phlask-data-deploy-key/id_ed25519
   PHLASK_DATA_SYNC: 'on'
   PHLASK_DATA_UPSTREAM: git@github.com:CodeForPhilly/phlask-data.git
+  PHLASK_GITHUB_APP_ID: '6365756'
+  PHLASK_GITHUB_APP_PRIVATE_KEY_FILE: /etc/phlask-github-app/private-key.pem
+  PHLASK_PUBLIC_URL: https://phlask-ng.sandbox.k8s.phl.io
   PORT: '4174'
 kind: ConfigMap
 metadata:
