@@ -1,0 +1,13 @@
+---
+apiVersion: bitnami.com/v1alpha1
+kind: SealedSecret
+metadata:
+  name: phlask-data-github-token
+  namespace: phlask-ng
+spec:
+  encryptedData:
+    token: AgAWYxLfBxDw4/QXa3U5+OteBokZ9iE3Wges/IkAEyBHFmJa58EqxphYTQFL9ZVgJRNnfHhswEIzFCTY29/RoW+G5HWnZj9ihJpXYHQqlvMuRvL0/tmkuFcRTbMaUPktvCDMuwyHvsZZ9ggh5eVFSSGxMi6t2uIcJnknc5mS64YwPaR7BvzVdSxNkzPC2qF7wo9bgLd7kCPE5POmOoEH5SDv+GTRB8NMJ/AVpRyDTQXueieVEQHu0Wlyh40dmsBGkbSNG41jiz2RIOl6HBXAP+gYzJcXLKQiLjBg1nqMuWmUiU+6fHozZNJI2OGVpgPE3cfzmHsAckNNUAE57HLWUpHbgrwo4gJRveNmogWRvZ2ogWyKOgdcpIkGtr+DGIeNED2iLYFaZkOs55If3CqnYJ58r9RxC7z6oX7/BcpubSvwBI4C/q4Psa37Z3reoWD0vDtCls0MCd6tUXXVMnks2s7WJkft1d68Nus1r2q+9PgKwlSmLULfnluPyoFgEE7+p7XUvWJ/P7c1KVllrFj2rAuR6MxhtLmY8hFZf27VhkX8J2kBKCMP0yolhQMB57hHzhNjTq5/ZcxdxkN6HPCU6jW00VX8cjbrFuIOtoeowuWth6Hk1GuLyoHVNLuX9YO5le/lJZs9J7Brq1rxhedPA1rTSfDCpDzc4i1iTiD9APh6qcRSOz1T0G9lp6t55kFY/KSGJS8BuP13XQaIXqT3hzvb/BqSDqX4xG1XHOTnlZewA9guhX/JLFGJwig00JE2txG+/jXlprfQJj4sEtT6jFi0T14ndiyknH4QFpZJNiypTaQIAQPb5nrfXyhPp54=
+  template:
+    metadata:
+      name: phlask-data-github-token
+      namespace: phlask-ng

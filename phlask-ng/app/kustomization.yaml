@@ -13,13 +13,14 @@ resources:
 # Pin the released image. Bump with the source ref in .holo/sources/phlask-ng.toml.
 images:
   - name: ghcr.io/codeforphilly/phlask-ng
-    newTag: v0.2.0
+    newTag: v0.3.0
 
 # The server refuses any Host it is not told about, and reads the invented
 # sample data unless it is pointed at a data repository. Here it serves the
 # sandbox host name and reads CodeForPhilly/phlask-data, a private repository,
 # with the deploy key in phlask-ng.secrets/phlask-data-deploy-key.yaml. Since v0.2.0
-# that key can also write, because sync is on.
+# that key can also write, because sync is on. Since v0.3.0 a sealed GitHub token
+# lets it open a pull request for each suggestion.
 patches:
   - target:
       kind: ConfigMap
@@ -39,3 +40,14 @@ patches:
       - op: add
         path: /data/PHLASK_DATA_SYNC
         value: "on"
+      # Pull requests on (v0.3.0): the server opens one pull request in
+      # phlask-data for each suggestion. Merge it with a merge commit to accept;
+      # close it to reject. The token is sealed in
+      # phlask-ng.secrets/phlask-data-github-token.yaml: fine-grained, that
+      # repository only, pull requests read and write. Git still uses the key.
+      - op: add
+        path: /data/PHLASK_DATA_PULL_REQUESTS
+        value: "on"
+      - op: add
+        path: /data/PHLASK_DATA_GITHUB_TOKEN_FILE
+        value: "/etc/phlask-data-github-token/token"
