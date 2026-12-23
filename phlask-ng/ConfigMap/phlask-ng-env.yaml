@@ -3,6 +3,8 @@ data:
   HOST: 0.0.0.0
   PHLASK_ALLOWED_HOSTS: phlask-ng.sandbox.k8s.phl.io
   PHLASK_DATA_DIR: /data
+  PHLASK_DATA_GITHUB_TOKEN_FILE: /etc/phlask-data-github-token/token
+  PHLASK_DATA_PULL_REQUESTS: 'on'
   PHLASK_DATA_REF: main
   PHLASK_DATA_SSH_KEY: /etc/phlask-data-deploy-key/id_ed25519
   PHLASK_DATA_SYNC: 'on'
