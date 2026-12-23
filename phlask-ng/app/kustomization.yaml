@@ -13,7 +13,7 @@ resources:
 # Pin the released image. Bump with the source ref in .holo/sources/phlask-ng.toml.
 images:
   - name: ghcr.io/codeforphilly/phlask-ng
-    newTag: v0.3.0
+    newTag: v0.4.0
 
 # The server refuses any Host it is not told about, and reads the invented
 # sample data unless it is pointed at a data repository. Here it serves the
@@ -48,6 +48,34 @@ patches:
       - op: add
         path: /data/PHLASK_DATA_PULL_REQUESTS
         value: "on"
+      # Since v0.4.0 the pull requests are opened by a GitHub App, as itself,
+      # in place of a person's token: "phlask-ng review (sandbox)", owned by
+      # the organization and installed on phlask-data alone (pull requests and
+      # metadata only). Its key and client secret are sealed in
+      # phlask-ng.secrets/phlask-github-app.yaml. The old token's SealedSecret
+      # is left in place, unused, until the token is revoked.
       - op: add
-        path: /data/PHLASK_DATA_GITHUB_TOKEN_FILE
-        value: "/etc/phlask-data-github-token/token"
+        path: /data/PHLASK_GITHUB_APP_ID
+        value: "6365756"
+      - op: add
+        path: /data/PHLASK_GITHUB_APP_PRIVATE_KEY_FILE
+        value: "/etc/phlask-github-app/private-key.pem"
+      # Sign-in on (v0.4.0): the list of suggestions waiting for review needs a
+      # person signed in through that app with read access to phlask-data.
+      # Suggesting stays open to everyone. Sessions are in memory: a restart
+      # signs people out.
+      - op: add
+        path: /data/PHLASK_PUBLIC_URL
+        value: "https://phlask-ng.sandbox.k8s.phl.io"
+      - op: add
+        path: /data/PHLASK_AUTH_PROVIDERS
+        value: "github"
+      - op: add
+        path: /data/PHLASK_AUTH_GITHUB_CLIENT_ID
+        value: "Iv23liFxoJ8fnfAXTI4K"
+      - op: add
+        path: /data/PHLASK_AUTH_GITHUB_CLIENT_SECRET_FILE
+        value: "/etc/phlask-github-app/client-secret"
+      - op: add
+        path: /data/PHLASK_AUTH_SESSION_SECRET_FILE
+        value: "/etc/phlask-auth-session/session-secret"
