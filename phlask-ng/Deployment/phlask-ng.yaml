@@ -22,7 +22,7 @@ spec:
         - envFrom:
             - configMapRef:
                 name: phlask-ng-env
-          image: ghcr.io/codeforphilly/phlask-ng:v0.4.1
+          image: ghcr.io/codeforphilly/phlask-ng:v0.5.0
           imagePullPolicy: IfNotPresent
           livenessProbe:
             failureThreshold: 3
