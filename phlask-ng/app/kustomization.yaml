@@ -13,7 +13,7 @@ resources:
 # Pin the released image. Bump with the source ref in .holo/sources/phlask-ng.toml.
 images:
   - name: ghcr.io/codeforphilly/phlask-ng
-    newTag: v0.5.0
+    newTag: v0.5.2
 
 # The server refuses any Host it is not told about, and reads the invented
 # sample data unless it is pointed at a data repository. Here it serves the
