@@ -1,0 +1,12 @@
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: ClientTrafficPolicy
+metadata:
+  name: proxy-protocol
+  namespace: pa-expunger
+spec:
+  proxyProtocol:
+    optional: true
+  targetRefs:
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      name: pa-expunger
