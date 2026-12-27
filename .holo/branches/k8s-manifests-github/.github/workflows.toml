@@ -1,4 +1,4 @@
 [holomapping]
-holosource = "civic-cloud=>github-workflows"
+holosource = "cluster-template=>github-workflows"
 # workflows triggered by target branch must be included within it
 files = "**"
