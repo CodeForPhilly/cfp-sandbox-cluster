@@ -34,3 +34,23 @@ spec:
     - backendRefs:
         - name: latest-site
           port: 80
+---
+# Accept the PROXY protocol header a NodeBalancer can prepend, so Envoy sees the
+# real client address (and puts it in X-Forwarded-For). One identical policy
+# per Gateway: targetRefs cannot cross namespaces, and with mergeGateways the
+# filter is set per port from whichever merged listener carries it.
+# `optional: true` keeps connections WITHOUT a header working. Never remove it:
+# in-cluster traffic (cert-manager's HTTP-01 self-check, anything hitting the
+# LB IP from inside) never traverses the NodeBalancer and has no header.
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: ClientTrafficPolicy
+metadata:
+  name: proxy-protocol
+  namespace: laddr
+spec:
+  targetRefs:
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      name: latest
+  proxyProtocol:
+    optional: true
