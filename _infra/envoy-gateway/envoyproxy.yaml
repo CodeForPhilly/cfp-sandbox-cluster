@@ -8,3 +8,15 @@ spec:
   # data-plane Deployment + one LoadBalancer. Keeps cost flat regardless
   # of how many Gateway resources exist on the cluster.
   mergeGateways: true
+  # Ask the Linode NodeBalancer to prepend a PROXY v2 header on every
+  # connection so Envoy can recover the client address. ORDER MATTERS: the
+  # optional-accept policies (ClientTrafficPolicy `proxy-protocol` in each
+  # Gateway namespace) must be live first, and must outlive this annotation on
+  # rollback. A header sent to a listener without the policy fails every
+  # request (TLS handshake error on 443, HTTP 400 on 80).
+  provider:
+    type: Kubernetes
+    kubernetes:
+      envoyService:
+        annotations:
+          service.beta.kubernetes.io/linode-loadbalancer-proxy-protocol: v2
