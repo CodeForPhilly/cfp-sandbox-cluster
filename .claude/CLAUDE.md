@@ -6,12 +6,11 @@ GitOps repo for the CodeForPhilly sandbox Kubernetes cluster on Linode LKE. Sour
 
 ```
 JarvusInnovations/cluster-template
-  └─ civic-cloud/cluster-template
-      └─ this repo (cfp-sandbox-cluster)
-          └─ projected branches → live cluster
+  └─ this repo (cfp-sandbox-cluster)
+      └─ projected branches → live cluster
 ```
 
-This repo pulls civic-cloud via `.holo/sources/civic-cloud.toml`.
+This repo pulls cluster-template directly via `.holo/sources/cluster-template.toml`. It maps three of its holobranches: `k8s-blueprint-lke` (base manifests, minus ingress-nginx), `github-workflows` (into `k8s-manifests-github`), and `docs-blueprint` (base for `docs-site`).
 
 To refresh a holosource: `git holo source fetch <name>`. **Never** `git fetch <upstream-url> <refspec>` — that auto-pulls upstream tags into local `refs/tags/` and pollutes the tag namespace.
 
@@ -122,7 +121,7 @@ The diff is the definitive preview. Read it carefully — admission webhooks add
 
 Edit the version pin in `.holo/sources/<name>.toml` → `git holo source fetch <name>` → project → diff.
 
-For chart versions owned by the upstream chain: bump in cluster-template or civic-cloud → wait for release → bump civic-cloud pin here.
+For chart versions owned by cluster-template: bump in cluster-template → wait for release → bump the `cluster-template` pin here.
 
 ### Disable an Ingress on a helm-managed app
 
@@ -144,7 +143,7 @@ Take these only with explicit user authorization:
 
 - `kubectl apply/delete/patch` against shared-infra namespaces: `kube-system`, `cert-manager`, `cloudnative-pg`, `envoy-gateway-system`, `sealed-secrets`
 - Force-pushes to `releases/k8s-manifests` or `deploys/k8s-manifests`
-- Merging upstream release PRs (cluster-template, civic-cloud) — user handles these
+- Merging upstream release PRs (cluster-template) — user handles these
 - Restarting deployments in shared namespaces
 - Modifying `Cluster/shared-cluster` (especially `instances`, storage, `managed.roles`)
 
@@ -161,5 +160,4 @@ For repo-local issues, check the open issue list directly — anything I'd list 
 - Migration umbrella: [#130](https://github.com/CodeForPhilly/cfp-sandbox-cluster/issues/130)
 - Live-cluster equivalent plan: [cfp-live-cluster#144](https://github.com/CodeForPhilly/cfp-live-cluster/issues/144)
 - Upstream cluster-template: <https://github.com/JarvusInnovations/cluster-template>
-- civic-cloud cluster-template: <https://github.com/civic-cloud/cluster-template>
 - Hologit: <https://github.com/JarvusInnovations/hologit>
