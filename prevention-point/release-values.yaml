@@ -1,8 +1,0 @@
-backend:
-  image:
-    tag: 0.3.3
-frontend:
-  image:
-    tag: 0.3.3
-ingress:
-  enabled: false
