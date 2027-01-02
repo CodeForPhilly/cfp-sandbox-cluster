@@ -1,0 +1,18 @@
+# The password is sealed twice from one value:
+# cloudnative-pg.secrets/prevention-point-db-credentials.yaml for cnpg (this
+# role), and prevention-point.secrets/prevention-point-db-credentials.yaml for
+# the app to read. Reseal both together.
+apiVersion: postgresql.cnpg.io/v1
+kind: DatabaseRole
+metadata:
+  name: prevention-point
+  namespace: cloudnative-pg
+spec:
+  cluster:
+    name: shared-cluster
+  name: prevention-point
+  login: true
+  connectionLimit: 20
+  passwordSecret:
+    name: prevention-point-db-credentials
+  databaseRoleReclaimPolicy: retain

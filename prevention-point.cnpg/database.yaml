@@ -1,0 +1,10 @@
+apiVersion: postgresql.cnpg.io/v1
+kind: Database
+metadata:
+  name: prevention-point
+  namespace: cloudnative-pg
+spec:
+  cluster:
+    name: shared-cluster
+  name: prevention-point
+  owner: prevention-point
