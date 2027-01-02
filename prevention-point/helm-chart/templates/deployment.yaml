@@ -1,0 +1,105 @@
+{{- /*
+Replaces the upstream chart's deployment.yaml (CodeForPhilly/prevention-point,
+helm-chart/). Same pod, without the Postgres 11 sidecar: the backend connects to
+the database named in .Values.database instead.
+*/ -}}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "prevention-point.fullname" . }}
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "prevention-point.labels" . | nindent 4 }}
+spec:
+  replicas: {{ .Values.replicaCount }}
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      {{- include "prevention-point.selectorLabels" . | nindent 6 }}
+  template:
+    metadata:
+    {{- with .Values.podAnnotations }}
+      annotations:
+        {{- toYaml . | nindent 8 }}
+    {{- end }}
+      labels:
+        {{- include "prevention-point.selectorLabels" . | nindent 8 }}
+    spec:
+      {{- with .Values.imagePullSecrets }}
+      imagePullSecrets:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      volumes:
+      - name: settings
+        configMap:
+          name: {{ include "prevention-point.fullname" . }}-settings
+      securityContext:
+        {{- toYaml .Values.podSecurityContext | nindent 8 }}
+      containers:
+        {{- with .Values.backend }}
+        - name: {{ $.Chart.Name }}-backend
+          image: "{{ .image.repository }}:{{ .image.tag | default $.Chart.AppVersion }}"
+          imagePullPolicy: {{ .image.pullPolicy }}
+          ports:
+            - containerPort: 8000
+              protocol: TCP
+          env:
+            - name: DJANGO_SETTINGS_MODULE
+              value: core.settings.external_database
+            - name: PGHOST
+              value: {{ $.Values.database.host }}
+            - name: PGPORT
+              value: {{ $.Values.database.port | quote }}
+            - name: PGDATABASE
+              value: {{ $.Values.database.name }}
+            - name: PGUSER
+              value: {{ $.Values.database.user }}
+            - name: PGPASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: {{ $.Values.database.passwordSecret }}
+                  key: password
+          volumeMounts:
+            - name: settings
+              mountPath: /app/core/settings/external_database.py
+              subPath: external_database.py
+              readOnly: true
+          livenessProbe:
+            httpGet:
+              path: /admin/
+              port: 8000
+          readinessProbe:
+            httpGet:
+              path: /admin/
+              port: 8000
+        {{- end }}
+        {{- with .Values.frontend }}
+        - name: {{ $.Chart.Name }}-frontend
+          image: "{{ .image.repository }}:{{ .image.tag | default $.Chart.AppVersion }}"
+          imagePullPolicy: {{ .image.pullPolicy }}
+          ports:
+            - name: http
+              containerPort: 80
+              protocol: TCP
+          livenessProbe:
+            httpGet:
+              path: /
+              port: http
+          readinessProbe:
+            httpGet:
+              path: /
+              port: http
+        {{- end }}
+      {{- with .Values.nodeSelector }}
+      nodeSelector:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.affinity }}
+      affinity:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.tolerations }}
+      tolerations:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}

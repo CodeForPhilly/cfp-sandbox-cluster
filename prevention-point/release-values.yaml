@@ -4,5 +4,11 @@ backend:
 frontend:
   image:
     tag: 0.3.3
+database:
+  host: shared-cluster-rw.cloudnative-pg.svc.cluster.local
+  port: 5432
+  name: prevention-point
+  user: prevention-point
+  passwordSecret: prevention-point-db-credentials
 ingress:
   enabled: false

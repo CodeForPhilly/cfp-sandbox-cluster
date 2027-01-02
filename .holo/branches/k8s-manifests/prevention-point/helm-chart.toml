@@ -1,3 +1,10 @@
 [holomapping]
 holosource = "prevention-point=>helm-chart"
-files = "**"
+files = [
+    "**",
+    "!templates/deployment.yaml",
+]
+# Excludes the upstream deployment.yaml: it always runs its own Postgres 11
+# sidecar and cannot point the app at another database. Ours, which reads
+# `database.*` from release-values.yaml, is at
+# prevention-point/helm-chart/templates/deployment.yaml.

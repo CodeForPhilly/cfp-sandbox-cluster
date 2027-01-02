@@ -1,0 +1,28 @@
+{{- /*
+The 0.3.3 image hardcodes its database connection (host "db", user "postgres",
+no password). This settings module is mounted next to the image's own and reads
+the connection from the environment.
+*/ -}}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "prevention-point.fullname" . }}-settings
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "prevention-point.labels" . | nindent 4 }}
+data:
+  external_database.py: |
+    import os
+
+    from .docker import *
+
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.postgresql',
+            'HOST': os.environ['PGHOST'],
+            'PORT': os.environ['PGPORT'],
+            'NAME': os.environ['PGDATABASE'],
+            'USER': os.environ['PGUSER'],
+            'PASSWORD': os.environ['PGPASSWORD'],
+        }
+    }
